@@ -1,0 +1,1111 @@
+/* ==========================================================================
+   noKICKSnoCHICKS · scrollytelling
+   Fluid type uses vw for width and svh caps for short (landscape) screens.
+   Each svh rule is preceded by a vh/vw fallback for older browsers.
+   ========================================================================== */
+
+:root {
+  --bg: #000;
+  --fg: #f2f2f2;
+  --muted: #8c8c8c;
+  --line: rgba(255, 255, 255, 0.16);
+  --pad: clamp(1.25rem, 4vw, 3.5rem);
+  --nav-h: 4rem;
+  --font: 'Inter Tight', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+/* Lock scrolling while the loader is visible */
+body.is-loading {
+  overflow: hidden;
+  touch-action: none;
+}
+
+img,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+p,
+figure {
+  margin: 0;
+}
+
+a,
+button {
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 4px;
+}
+
+.thin {
+  font-weight: 200;
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 1000;
+  padding: 0.6rem 1rem;
+  background: var(--fg);
+  color: var(--bg);
+  transform: translateY(-200%);
+  transition: transform 0.2s;
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* Shared full-screen section shell */
+.sequence,
+.tunnel,
+.spotlight,
+.gallery,
+.assemble {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+/* --------------------------------------------------------------------------
+   Loader
+   -------------------------------------------------------------------------- */
+
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 2rem;
+  padding: var(--pad);
+  background: var(--bg);
+  clip-path: inset(0 0 0 0);
+}
+
+.loader__brand {
+  font-size: clamp(1.25rem, 3vw, 2rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+}
+
+.loader__count {
+  overflow: hidden;
+  font-size: clamp(4rem, 16vw, 12rem);
+  font-size: clamp(4rem, min(16vw, 28svh), 12rem);
+  font-weight: 200;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+}
+
+.loader__count span {
+  display: block;
+}
+
+.loader__bar {
+  width: min(320px, 60vw);
+  height: 1px;
+  background: var(--line);
+}
+
+.loader__bar span {
+  display: block;
+  height: 100%;
+  background: var(--fg);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* --------------------------------------------------------------------------
+   Nav
+   -------------------------------------------------------------------------- */
+
+.nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 100;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  min-height: var(--nav-h);
+  padding: 0.75rem var(--pad);
+  mix-blend-mode: difference;
+  pointer-events: none;
+}
+
+.nav > * {
+  pointer-events: auto;
+}
+
+.nav__logo {
+  font-size: 1rem;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+.nav__chapter,
+.nav__progress {
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.nav__progress {
+  justify-self: end;
+}
+
+.nav__bar {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 1px;
+  background: var(--line);
+}
+
+.nav__bar span {
+  display: block;
+  height: 100%;
+  background: var(--fg);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* --------------------------------------------------------------------------
+   01 · Sequence (frame-per-scroll)
+   -------------------------------------------------------------------------- */
+
+.sequence__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+
+.sequence__vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 90% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.85) 100%),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.5), transparent 20%, transparent 75%, rgba(0, 0, 0, 0.75));
+}
+
+.beat {
+  position: absolute;
+  z-index: 2;
+  visibility: hidden;
+}
+
+.beat--intro {
+  visibility: visible;
+  left: var(--pad);
+  right: var(--pad);
+  bottom: clamp(4rem, 12vh, 8rem);
+  display: grid;
+  justify-items: start;
+  gap: clamp(1rem, 2.5vh, 1.5rem);
+}
+
+.hero-title {
+  font-size: clamp(2.6rem, 13vw, 12rem);
+  font-size: clamp(2.6rem, min(13vw, 19svh), 12rem);
+  font-weight: 900;
+  line-height: 0.88;
+  letter-spacing: -0.055em;
+  text-transform: uppercase;
+}
+
+.hero-title em {
+  font-style: normal;
+  font-weight: 200;
+}
+
+.scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.scroll-cue__line {
+  position: relative;
+  width: 64px;
+  height: 1px;
+  overflow: hidden;
+  background: var(--line);
+}
+
+.scroll-cue__line::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--fg);
+  animation: cue 1.8s var(--ease-out) infinite;
+}
+
+@keyframes cue {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+
+/* Vertical centering uses top/bottom + auto margins, not `translate`:
+   GSAP animates these elements and would overwrite a CSS translate. */
+.beat--left {
+  left: var(--pad);
+  top: 0;
+  bottom: 0;
+  height: max-content;
+  margin-block: auto;
+  /* Headline width is governed by its font size (≤ 9vw), so it always fits; copy has its own max-width */
+  max-width: calc(100% - var(--pad) * 2);
+}
+
+.beat--right {
+  right: var(--pad);
+  top: 0;
+  bottom: 0;
+  height: max-content;
+  margin-block: auto;
+  text-align: right;
+}
+
+.beat--center {
+  inset: 0;
+  width: min(90vw, 60rem);
+  height: max-content;
+  margin: auto;
+  text-align: center;
+}
+
+.beat--final {
+  right: var(--pad);
+  bottom: 4rem;
+  text-align: right;
+}
+
+.beat__num {
+  display: block;
+  margin-bottom: 1rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  color: var(--muted);
+}
+
+.beat__title {
+  font-size: clamp(1.9rem, 9vw, 6rem);
+  font-size: clamp(1.9rem, min(9vw, 9.5svh), 6rem);
+  font-weight: 900;
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  text-shadow: 0 0 40px rgba(0, 0, 0, 0.6);
+}
+
+.beat--center .beat__title {
+  font-weight: 200;
+  text-transform: none;
+}
+
+.beat__copy {
+  margin-top: 1.5rem;
+  max-width: 26rem;
+  font-size: clamp(0.95rem, 1.3vw, 1.15rem);
+  line-height: 1.5;
+  color: #d4d4d4;
+}
+
+.sequence__hud {
+  position: absolute;
+  z-index: 2;
+  inset: auto var(--pad) 1.5rem var(--pad);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--muted);
+}
+
+.hud__bar {
+  flex: 0 1 220px;
+  height: 1px;
+  background: var(--line);
+}
+
+.hud__bar span {
+  display: block;
+  height: 100%;
+  background: var(--fg);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* --------------------------------------------------------------------------
+   02 · Manifesto
+   -------------------------------------------------------------------------- */
+
+.manifesto {
+  padding: 30vh var(--pad) 24vh;
+  display: grid;
+  gap: 2.5rem;
+}
+
+.manifesto__text {
+  max-width: 22ch;
+  font-size: clamp(2rem, 6vw, 6.5rem);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+}
+
+.manifesto__text strong {
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+/* --------------------------------------------------------------------------
+   Marquee
+   -------------------------------------------------------------------------- */
+
+.marquee {
+  padding: 8vh 0 16vh;
+  overflow: hidden;
+  border-block: 1px solid var(--line);
+}
+
+.marquee__row {
+  display: flex;
+  white-space: nowrap;
+  font-size: clamp(3.5rem, 15vw, 16rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.05em;
+  will-change: transform;
+}
+
+.marquee__row--outline {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--fg);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.marquee__track {
+  display: flex;
+  flex-shrink: 0;
+  will-change: transform;
+}
+
+.marquee__item {
+  display: inline-flex;
+  align-items: center;
+  padding-right: 0.25em;
+}
+
+.marquee__item::after {
+  content: '';
+  width: 0.14em;
+  height: 0.14em;
+  margin-left: 0.25em;
+  border-radius: 50%;
+  background: var(--fg);
+}
+
+/* --------------------------------------------------------------------------
+   03 · Tunnel / 06 · Assemble (Three.js canvases)
+   -------------------------------------------------------------------------- */
+
+.tunnel__canvas,
+.assemble__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  touch-action: pan-y;
+}
+
+/* Dark fade under the overlay text so 3D frames passing behind it never hurt legibility */
+.tunnel::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 55%;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.88), rgba(0, 0, 0, 0.5) 45%, transparent);
+  pointer-events: none;
+}
+
+.tunnel__overlay {
+  position: absolute;
+  z-index: 2;
+  left: var(--pad);
+  right: var(--pad);
+  bottom: clamp(2.5rem, 8vh, 5rem);
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  pointer-events: none;
+}
+
+.tunnel__title {
+  font-size: clamp(2.6rem, 10vw, 10rem);
+  font-size: clamp(2.6rem, min(10vw, 16svh), 10rem);
+  font-weight: 900;
+  line-height: 0.86;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  /* Keeps the title readable when a frame drifts behind it */
+  text-shadow: 0 0 30px rgba(0, 0, 0, 0.75);
+}
+
+.tunnel__meta {
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------------------------------------------------------
+   04 · Spotlight (pinned photo reveal)
+   Landscape: image on one side, copy on the other.
+   Portrait (phones / tablets): full-bleed image, copy at the bottom.
+   -------------------------------------------------------------------------- */
+
+.spotlight__panel {
+  position: absolute;
+  inset: 0;
+  background: var(--bg);
+}
+
+.spotlight__media {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 56%;
+  overflow: hidden;
+  will-change: clip-path;
+}
+
+.spotlight__panel--jordan .spotlight__media {
+  left: 0;
+}
+
+.spotlight__panel--nike .spotlight__media {
+  right: 0;
+}
+
+.spotlight__media img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: var(--pos, 50% 50%);
+  will-change: transform;
+}
+
+/* Soft edge that melts the photo into the black copy side */
+.spotlight__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.spotlight__panel--jordan .spotlight__media::after {
+  background: linear-gradient(90deg, transparent 55%, rgba(0, 0, 0, 0.7));
+}
+
+.spotlight__panel--nike .spotlight__media::after {
+  background: linear-gradient(270deg, transparent 55%, rgba(0, 0, 0, 0.7));
+}
+
+.spotlight__copy {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  bottom: 0;
+  height: max-content;
+  margin-block: auto;
+  width: calc(44% - var(--pad) * 2);
+  display: grid;
+  gap: clamp(0.9rem, 2.5vh, 1.5rem);
+}
+
+.spotlight__panel--jordan .spotlight__copy {
+  right: var(--pad);
+}
+
+.spotlight__panel--nike .spotlight__copy {
+  left: var(--pad);
+}
+
+.spotlight__title {
+  font-size: clamp(2.6rem, 7vw, 9rem);
+  font-size: clamp(2.6rem, min(7vw, 17svh), 9rem);
+  font-weight: 900;
+  line-height: 0.86;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+}
+
+.spotlight__text {
+  max-width: 28rem;
+  font-size: clamp(0.95rem, 1.25vw, 1.15rem);
+  line-height: 1.5;
+  color: #d4d4d4;
+}
+
+.spotlight__index {
+  position: absolute;
+  z-index: 3;
+  right: var(--pad);
+  bottom: 1.5rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  mix-blend-mode: difference;
+}
+
+@media (orientation: portrait) {
+  .spotlight__media {
+    inset: 0;
+    width: auto;
+  }
+
+  .spotlight__media img {
+    object-position: var(--pos-mobile, var(--pos, 50% 50%));
+  }
+
+  .spotlight .spotlight__panel .spotlight__media::after {
+    background: linear-gradient(0deg, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.55) 32%, transparent 60%);
+  }
+
+  .spotlight .spotlight__panel .spotlight__copy {
+    top: auto;
+    bottom: clamp(3.5rem, 8vh, 6rem);
+    left: var(--pad);
+    right: var(--pad);
+    width: auto;
+    margin: 0;
+  }
+
+  .spotlight__title {
+    font-size: clamp(2.8rem, 15vw, 8rem);
+  }
+
+  .spotlight__text {
+    max-width: 34rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   05 · Gallery (pinned horizontal scroll)
+   Card height follows the viewport; width = height × the photo's ratio (--r).
+   -------------------------------------------------------------------------- */
+
+.gallery {
+  --h: clamp(220px, 56vh, 560px);
+}
+
+@supports (height: 1svh) {
+  .gallery {
+    --h: clamp(220px, 56svh, 560px);
+  }
+}
+
+.gallery__track {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.25rem, 3vw, 3rem);
+  height: 100%;
+  width: max-content;
+  padding: var(--nav-h) var(--pad) 0;
+  will-change: transform;
+}
+
+.gallery__intro {
+  width: min(78vw, 32rem);
+  padding-right: 4vw;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.gallery__intro h2 {
+  font-size: clamp(2.4rem, 7vw, 7rem);
+  font-size: clamp(2.4rem, min(7vw, 12svh), 7rem);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+}
+
+.gallery__intro p:last-child {
+  max-width: 24rem;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.card {
+  flex-shrink: 0;
+  width: calc(var(--h) * var(--r, 0.75));
+  max-width: 84vw;
+  will-change: transform;
+}
+
+.card:nth-of-type(even) {
+  margin-top: min(10vh, 6rem);
+}
+
+.card__media {
+  position: relative;
+  aspect-ratio: var(--r, 0.75);
+  overflow: hidden;
+  background: #0b0b0b;
+  border-radius: 6px;
+}
+
+.card__media img {
+  position: absolute;
+  top: 0;
+  left: -8%;
+  width: 116%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: var(--pos, 50% 50%);
+  /* Monochrome until the card reaches the middle of the screen (see gallery.js) */
+  filter: grayscale(1) brightness(0.7);
+  transition: filter 0.9s var(--ease-out);
+}
+
+.card.is-active .card__media img {
+  filter: none;
+}
+
+/*  01  JORDAN ........ $125
+        AIR JORDAN 1 MID          <- name spans full width and may wrap on small cards */
+.card__meta {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    'num brand price'
+    'num name  name';
+  align-items: baseline;
+  gap: 0.3rem 1rem;
+  padding: 1rem 0 0.9rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.card__name {
+  display: contents;
+}
+
+.card__num {
+  grid-area: num;
+  align-self: start;
+}
+
+.card__brand {
+  grid-area: brand;
+  font-size: 0.65rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.card__price {
+  grid-area: price;
+}
+
+.card__num,
+.card__price {
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.card h3 {
+  grid-area: name;
+  min-width: 0;
+  font-size: clamp(1rem, 1.5vw, 1.4rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+/* --------------------------------------------------------------------------
+   06 · Assemble (particles)
+   -------------------------------------------------------------------------- */
+
+.assemble__overlay {
+  position: absolute;
+  inset: auto var(--pad) clamp(2.5rem, 9vh, 5rem) var(--pad);
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  text-align: center;
+  pointer-events: none;
+}
+
+.assemble__eyebrow {
+  position: absolute;
+  top: calc(var(--nav-h) + 2rem);
+  left: 50%;
+  translate: -50% 0;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.assemble__caption {
+  font-size: clamp(1.15rem, 2.4vw, 2rem);
+  font-weight: 200;
+  letter-spacing: -0.02em;
+  opacity: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Footer
+   -------------------------------------------------------------------------- */
+
+.footer {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: clamp(2rem, 5vh, 3rem);
+  padding: 20vh var(--pad) max(2rem, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+}
+
+.footer__title {
+  font-size: clamp(3rem, 14vw, 15rem);
+  font-size: clamp(3rem, min(14vw, 24svh), 15rem);
+  font-weight: 900;
+  line-height: 0.85;
+  letter-spacing: -0.06em;
+  text-transform: uppercase;
+}
+
+.footer__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+}
+
+.footer__links a,
+.footer__copy,
+.footer__copy a {
+  color: var(--muted);
+  transition: color 0.3s;
+}
+
+.footer__links a {
+  /* Comfortable touch target */
+  display: inline-block;
+  padding: 0.5rem 0;
+}
+
+.btn {
+  min-height: 44px;
+  padding: 0.9rem 1.5rem;
+  border: 1px solid var(--fg);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* Hover styles only on devices that can hover (avoids sticky hover on touch) */
+@media (hover: hover) {
+  .footer__links a:hover,
+  .footer__copy a:hover {
+    color: var(--fg);
+  }
+
+  .btn:hover {
+    background: var(--fg);
+    color: var(--bg);
+  }
+
+  .card:hover .card__media img {
+    filter: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Responsive
+   -------------------------------------------------------------------------- */
+
+/* Phones (portrait) */
+@media (max-width: 720px) {
+  :root {
+    --nav-h: 3.5rem;
+  }
+
+  .nav {
+    grid-template-columns: 1fr auto;
+  }
+
+  .nav__chapter {
+    display: none;
+  }
+
+  .beat--intro {
+    bottom: clamp(4.5rem, 12vh, 7rem);
+  }
+
+  .beat--left,
+  .beat--right {
+    left: var(--pad);
+    right: var(--pad);
+    top: auto;
+    bottom: 5rem;
+    max-width: none;
+    margin: 0;
+    text-align: left;
+  }
+
+  .beat--final {
+    left: var(--pad);
+    bottom: 4.5rem;
+    text-align: center;
+  }
+
+  .beat__copy {
+    margin-top: 1rem;
+  }
+
+  .manifesto {
+    padding: 22vh var(--pad) 18vh;
+  }
+
+  .card:nth-of-type(even) {
+    margin-top: 5vh;
+  }
+
+  .footer__row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Very small phones */
+@media (max-width: 380px) {
+  :root {
+    --pad: 1rem;
+  }
+
+  .nav__logo {
+    font-size: 0.9rem;
+  }
+
+  .hud__bar {
+    flex-basis: 120px;
+  }
+}
+
+/* Short screens: phones in landscape, small laptop windows */
+@media (max-height: 520px) {
+  :root {
+    --nav-h: 3rem;
+  }
+
+  .nav {
+    padding-block: 0.5rem;
+  }
+
+  .beat--intro {
+    bottom: 2.75rem;
+    gap: 0.75rem;
+  }
+
+  .beat__num {
+    margin-bottom: 0.5rem;
+  }
+
+  .beat__copy {
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
+  }
+
+  .beat--final {
+    bottom: 2.75rem;
+  }
+
+  .sequence__hud {
+    bottom: 0.75rem;
+  }
+
+  .manifesto {
+    padding-block: 20vh 16vh;
+  }
+
+  .tunnel__overlay {
+    bottom: 1.5rem;
+    gap: 0.5rem;
+  }
+
+  .spotlight__text {
+    font-size: 0.9rem;
+  }
+
+  .spotlight__index {
+    bottom: 0.75rem;
+  }
+
+  .gallery__intro {
+    gap: 0.75rem;
+  }
+
+  .gallery__intro p:last-child {
+    font-size: 0.9rem;
+  }
+
+  .card:nth-of-type(even) {
+    margin-top: 0;
+  }
+
+  .card__meta {
+    padding-block: 0.5rem;
+  }
+
+  .assemble__eyebrow {
+    top: calc(var(--nav-h) + 0.75rem);
+  }
+
+  .assemble__overlay {
+    bottom: 1.25rem;
+  }
+
+  /* Fit the whole footer in one short screen so nothing sits under the nav */
+  .footer {
+    gap: 1.25rem;
+    padding-top: calc(var(--nav-h) + 1.5rem);
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+
+  .footer__title {
+    font-size: clamp(2.4rem, min(14vw, 19svh), 15rem);
+  }
+
+  .footer__row {
+    padding-top: 1rem;
+  }
+}
+
+/* Very short screens: drop secondary copy so headlines never collide */
+@media (max-height: 420px) {
+  .beat__copy,
+  .spotlight__text {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue__line::after {
+    animation: none;
+  }
+
+  .card__media img {
+    transition: none;
+  }
+}

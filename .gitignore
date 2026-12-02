@@ -1,0 +1,7 @@
+node_modules
+dist
+.DS_Store
+*.log
+
+# Source video: already exported to public/frames, not needed by the site
+*.mp4

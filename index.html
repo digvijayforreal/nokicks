@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>noKICKSnoCHICKS · The Drop</title>
+    <meta name="description" content="A scroll-driven sneaker story by noKICKSnoCHICKS." />
+    <meta name="theme-color" content="#000000" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preload" as="image" href="/frames/frame_0001.webp" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- Preloader: tracks the frame sequence download -->
+    <div class="loader" role="status" aria-live="polite">
+      <div class="loader__brand"><span class="thin">no</span>KICKS<span class="thin">no</span>CHICKS</div>
+      <div class="loader__count" aria-hidden="true"><span data-loader-count>000</span></div>
+      <span class="sr-only" data-loader-sr>Loading</span>
+      <div class="loader__bar"><span data-loader-bar></span></div>
+    </div>
+
+    <header class="nav">
+      <a href="#top" class="nav__logo" aria-label="noKICKSnoCHICKS, back to top">
+        <span class="thin">no</span>KICKS<span class="thin">no</span>CHICKS
+      </a>
+      <span class="nav__chapter" data-chapter aria-live="off">01 · The Drop</span>
+      <span class="nav__progress" data-progress-label aria-hidden="true">000%</span>
+      <span class="nav__bar" aria-hidden="true"><span data-progress-bar></span></span>
+    </header>
+
+    <main id="main">
+      <!-- 01 · Frame-per-scroll image sequence -->
+      <section class="sequence" id="top" data-chapter-name="01 · The Drop" aria-label="The drop">
+        <canvas class="sequence__canvas" aria-hidden="true"></canvas>
+        <div class="sequence__vignette" aria-hidden="true"></div>
+
+        <div class="beat beat--intro" data-beat>
+          <p class="eyebrow">Season 01 · 2026</p>
+          <h1 class="hero-title" data-hero-title>Step into<br /><em>the drop.</em></h1>
+          <p class="scroll-cue">Scroll to begin <span class="scroll-cue__line" aria-hidden="true"></span></p>
+        </div>
+
+        <div class="beat beat--left" data-beat>
+          <span class="beat__num">01</span>
+          <h2 class="beat__title">Hundreds of pairs.<br />Zero compromises.</h2>
+          <p class="beat__copy">Every silhouette hand-picked, every stitch questioned. If it doesn't turn heads, it doesn't make the wall.</p>
+        </div>
+
+        <div class="beat beat--right" data-beat>
+          <span class="beat__num">02</span>
+          <h2 class="beat__title">Leather.<br />Rubber.<br />Attitude.</h2>
+        </div>
+
+        <div class="beat beat--center" data-beat>
+          <span class="beat__num">03</span>
+          <h2 class="beat__title">Then the noise fades.</h2>
+        </div>
+
+        <div class="beat beat--final" data-beat>
+          <p class="eyebrow">Est. 2026 · For the ones who walk it</p>
+        </div>
+
+        <div class="sequence__hud" aria-hidden="true">
+          <span>Frame <span data-frame>000</span> / <span data-frame-total>000</span></span>
+          <span class="hud__bar"><span data-hud-bar></span></span>
+        </div>
+      </section>
+
+      <!-- 02 · Word-by-word scroll reveal -->
+      <section class="manifesto" data-chapter-name="02 · Manifesto" aria-labelledby="manifesto-label">
+        <p class="eyebrow" id="manifesto-label">Manifesto</p>
+        <p class="manifesto__text" data-manifesto>
+          We don't sell shoes. We sell the first impression, the last word, and every step in between.
+          Laced tight. Worn loud. <strong>No kicks, no chicks.</strong>
+        </p>
+      </section>
+
+      <!-- Velocity-reactive marquee -->
+      <section class="marquee" aria-label="No kicks, no chicks">
+        <div class="marquee__row" data-marquee="1" data-words="noKICKS,noCHICKS"></div>
+        <div class="marquee__row marquee__row--outline" data-marquee="-1" data-words="Laced tight,Worn loud"></div>
+      </section>
+
+      <!-- 03 · Three.js fly-through -->
+      <section class="tunnel" data-chapter-name="03 · The Vault" aria-labelledby="tunnel-title">
+        <canvas class="tunnel__canvas" aria-hidden="true"></canvas>
+        <div class="tunnel__overlay">
+          <p class="eyebrow">Chapter 03</p>
+          <h2 class="tunnel__title" id="tunnel-title">Into<br />the vault</h2>
+          <p class="tunnel__meta" aria-hidden="true">Pair <span data-tunnel-count>01</span> / <span data-tunnel-total>00</span></p>
+        </div>
+      </section>
+
+      <!-- 04 · Pinned photo spotlight (Jordan → Nike) -->
+      <section class="spotlight" data-chapter-name="04 · Icons" aria-labelledby="spotlight-title">
+        <h2 class="sr-only" id="spotlight-title">Icons: Air Jordan 1 and Nike Air Force 1</h2>
+
+        <div class="spotlight__panel spotlight__panel--jordan" data-spot>
+          <div class="spotlight__media">
+            <img
+              src="/images/jordan-wings-1000.webp"
+              srcset="/images/jordan-wings-1000.webp 1000w, /images/jordan-wings-1600.webp 1600w"
+              sizes="100vw"
+              width="1000"
+              height="1500"
+              alt="Close-up of the Wings logo on a red, black and white Air Jordan 1 High"
+              decoding="async"
+              style="--pos: 45% 46%; --pos-mobile: 38% 50%"
+            />
+          </div>
+          <div class="spotlight__copy">
+            <p class="eyebrow">Jordan Brand · Since 1985</p>
+            <h3 class="spotlight__title">Air<br />Jordan 1</h3>
+            <p class="spotlight__text">The one that started it all. Red, black and white since '85, and it still runs the court and the street.</p>
+          </div>
+        </div>
+
+        <div class="spotlight__panel spotlight__panel--nike" data-spot>
+          <div class="spotlight__media">
+            <img
+              src="/images/nike-af1-white-1000.webp"
+              srcset="/images/nike-af1-white-1000.webp 1000w, /images/nike-af1-white-1600.webp 1600w"
+              sizes="100vw"
+              width="1000"
+              height="1250"
+              alt="White Nike Air Force 1 Low resting on black Nike apparel"
+              decoding="async"
+              style="--pos: 50% 48%; --pos-mobile: 62% 50%"
+            />
+          </div>
+          <div class="spotlight__copy">
+            <p class="eyebrow">Nike · Since 1982</p>
+            <h3 class="spotlight__title">Air<br />Force 1</h3>
+            <p class="spotlight__text">Triple white, low-key loud. The first basketball shoe with Nike Air, and the pair everyone owns at least once.</p>
+          </div>
+        </div>
+
+        <p class="spotlight__index" aria-hidden="true"><span data-spot-index>01</span> / 02</p>
+      </section>
+
+      <!-- 05 · Pinned horizontal scroll -->
+      <section class="gallery" data-chapter-name="05 · Collection" aria-labelledby="gallery-title">
+        <div class="gallery__track">
+          <div class="gallery__intro">
+            <p class="eyebrow">Chapter 05 · Collection</p>
+            <h2 id="gallery-title">Six pairs.<br />Two legends.</h2>
+            <p>Jordan and Nike, hand-picked. Keep scrolling, the wall moves with you.</p>
+          </div>
+
+          <article class="card" style="--r: 0.6667">
+            <figure class="card__media">
+              <img src="/images/aj1-mid-600.webp" srcset="/images/aj1-mid-600.webp 600w, /images/aj1-mid-1200.webp 1200w" sizes="(max-width: 720px) 84vw, 40vw" width="600" height="900" alt="Air Jordan 1 Mid in white, black and red hanging by its laces" decoding="async" />
+            </figure>
+            <div class="card__meta">
+              <span class="card__num">01</span>
+              <div class="card__name"><span class="card__brand">Jordan</span><h3>Air Jordan 1 Mid</h3></div>
+              <span class="card__price">$125</span>
+            </div>
+          </article>
+
+          <article class="card" style="--r: 1.5">
+            <figure class="card__media">
+              <img src="/images/aj1-high-600.webp" srcset="/images/aj1-high-600.webp 600w, /images/aj1-high-1200.webp 1200w" sizes="(max-width: 720px) 84vw, 50vw" width="600" height="400" alt="A pair of black and red Air Jordan 1 sneakers on a running track" decoding="async" style="--pos: 72% 55%" />
+            </figure>
+            <div class="card__meta">
+              <span class="card__num">02</span>
+              <div class="card__name"><span class="card__brand">Jordan</span><h3>Air Jordan 1 Retro</h3></div>
+              <span class="card__price">$180</span>
+            </div>
+          </article>
+
+          <article class="card" style="--r: 0.7143">
+            <figure class="card__media">
+              <img src="/images/af1-black-600.webp" srcset="/images/af1-black-600.webp 600w, /images/af1-black-1200.webp 1200w" sizes="(max-width: 720px) 84vw, 40vw" width="600" height="840" alt="Black Nike Air Force 1 Low on a white shelf" decoding="async" />
+            </figure>
+            <div class="card__meta">
+              <span class="card__num">03</span>
+              <div class="card__name"><span class="card__brand">Nike</span><h3>Air Force 1 '07</h3></div>
+              <span class="card__price">$115</span>
+            </div>
+          </article>
+
+          <article class="card" style="--r: 1.5">
+            <figure class="card__media">
+              <img src="/images/aj12-600.webp" srcset="/images/aj12-600.webp 600w, /images/aj12-1200.webp 1200w" sizes="(max-width: 720px) 84vw, 50vw" width="600" height="400" alt="All-red Air Jordan 12 on a white background" decoding="async" />
+            </figure>
+            <div class="card__meta">
+              <span class="card__num">04</span>
+              <div class="card__name"><span class="card__brand">Jordan</span><h3>Air Jordan 12</h3></div>
+              <span class="card__price">$200</span>
+            </div>
+          </article>
+
+          <article class="card" style="--r: 0.8">
+            <figure class="card__media">
+              <img src="/images/air-max-1-600.webp" srcset="/images/air-max-1-600.webp 600w, /images/air-max-1-1200.webp 1200w" sizes="(max-width: 720px) 84vw, 40vw" width="600" height="480" alt="White and orange Nike Air Max 1 floating on a grey background" decoding="async" />
+            </figure>
+            <div class="card__meta">
+              <span class="card__num">05</span>
+              <div class="card__name"><span class="card__brand">Nike</span><h3>Air Max 1</h3></div>
+              <span class="card__price">$140</span>
+            </div>
+          </article>
+
+          <article class="card" style="--r: 1.5">
+            <figure class="card__media">
+              <img src="/images/air-max-90-600.webp" srcset="/images/air-max-90-600.webp 600w, /images/air-max-90-1200.webp 1200w" sizes="(max-width: 720px) 84vw, 50vw" width="600" height="400" alt="Orange, yellow and blue Nike Air Max 90 worn on a street curb" decoding="async" style="--pos: 72% 60%" />
+            </figure>
+            <div class="card__meta">
+              <span class="card__num">06</span>
+              <div class="card__name"><span class="card__brand">Nike</span><h3>Air Max 90</h3></div>
+              <span class="card__price">$130</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 06 · Three.js particle logo -->
+      <section class="assemble" data-chapter-name="06 · The Mark" aria-labelledby="assemble-title">
+        <canvas class="assemble__canvas" aria-hidden="true"></canvas>
+        <p class="eyebrow assemble__eyebrow">Chapter 06 · The Mark</p>
+        <div class="assemble__overlay">
+          <h2 class="sr-only" id="assemble-title">The noKICKSnoCHICKS logo, assembled from particles</h2>
+          <p class="assemble__caption" data-assemble-caption>Thousands of steps. One mark.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer" data-chapter-name="07 · Next">
+      <p class="eyebrow">Next drop · Spring 2027</p>
+      <h2 class="footer__title" data-footer-title>No kicks,<br />no chicks.</h2>
+      <div class="footer__row">
+        <button class="btn" type="button" data-to-top>Back to top <span aria-hidden="true">↑</span></button>
+        <nav class="footer__links" aria-label="Social">
+          <a href="#" rel="noopener">Instagram</a>
+          <a href="#" rel="noopener">TikTok</a>
+          <a href="#" rel="noopener">YouTube</a>
+        </nav>
+        <span class="footer__copy">© 2026 noKICKSnoCHICKS · Photos via <a href="https://unsplash.com" rel="noopener" target="_blank">Unsplash</a></span>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

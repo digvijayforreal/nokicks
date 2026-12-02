@@ -1,0 +1,17 @@
+Product photos in this folder come from Unsplash (https://unsplash.com/license).
+The Unsplash License allows free commercial and non-commercial use; attribution is appreciated but not required.
+
+Note: the photos show Nike / Jordan trademarks and logos. The Unsplash License covers the photo,
+not the brands. If this becomes a real store, use your own product photography or brand-approved assets.
+
+File                     Unsplash CDN id
+jordan-wings-*.webp      photo-1513188732907-5f732b831ca8
+nike-af1-white-*.webp    photo-1600269452121-4f2416e55c28
+aj1-mid-*.webp           photo-1597045566677-8cf032ed6634
+aj1-high-*.webp          photo-1552346154-21d32810aba3
+af1-black-*.webp         photo-1543508282-6319a3e2621f
+aj12-*.webp              photo-1575537302964-96cd47c06b1b
+air-max-1-*.webp         photo-1600185365483-26d7a4cc7519
+air-max-90-*.webp        photo-1514989940723-e8e51635b782
+
+Look up a photo (and its photographer) at: https://images.unsplash.com/<CDN id>
